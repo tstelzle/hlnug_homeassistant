@@ -15,7 +15,7 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.SENSOR, Platform.DEVICE_TRACKER]
 
 
 class HlnugDataUpdateCoordinator(DataUpdateCoordinator):
@@ -31,6 +31,13 @@ class HlnugDataUpdateCoordinator(DataUpdateCoordinator):
 
     async def _async_update_data(self) -> dict:
         try:
+            async with self._session.get(
+                f"{API_BASE_URL}/getStation/{self.station_id}?join",
+                timeout=20,
+            ) as response:
+                response.raise_for_status()
+                station = await response.json()
+
             async with self._session.get(
                 f"{API_BASE_URL}/getStationMinMaxTime/{self.station_id}/3",
                 timeout=20,
@@ -65,6 +72,9 @@ class HlnugDataUpdateCoordinator(DataUpdateCoordinator):
                 "level": float(level),
                 "depth": None if depth in (None, "") else float(depth),
                 "meta": payload.get("meta", {}),
+                "latitude": float(station["lat"]),
+                "longitude": float(station["lon"]),
+                "station_name": station.get("displayName"),
             }
         except UpdateFailed:
             raise

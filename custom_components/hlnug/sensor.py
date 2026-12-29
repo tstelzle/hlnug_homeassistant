@@ -68,6 +68,12 @@ class HlnugSensor(CoordinatorEntity, SensorEntity):
         attributes = {
             "measurement_timestamp": self.coordinator.data["timestamp"].isoformat(),
             "station_id": self.coordinator.station_id,
+            "latitude": self.coordinator.data["latitude"],
+            "longitude": self.coordinator.data["longitude"],
+            "gps_coordinates": (
+                f"{self.coordinator.data['latitude']},"
+                f"{self.coordinator.data['longitude']}"
+            ),
         }
         meta = self.coordinator.data["meta"].get("106", {})
         if meta.get("digits"):

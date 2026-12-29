@@ -9,6 +9,7 @@ Die Integration erstellt pro Messstelle bis zu zwei Sensoren:
 
 - **Grundwasserstand** in m über NN
 - **Flurabstand** in m unter Geländeoberkante
+- Einen festen Standort `Messstellenstandort` auf der Home-Assistant-Karte
 
 Die Daten werden standardmäßig stündlich aktualisiert.
 
