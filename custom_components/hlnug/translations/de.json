@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HLNUG Messstelle hinzufügen",
+        "description": "Geben Sie die Stations-ID aus dem Messdatenportal ein.",
+        "data": {
+          "station_id": "Stations-ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die HLNUG-Datenquelle ist nicht erreichbar.",
+      "invalid_station": "Die Stations-ID ist ungültig oder unbekannt."
+    },
+    "abort": {
+      "already_configured": "Diese Messstelle ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "groundwater_level": {
+        "name": "Grundwasserstand"
+      },
+      "groundwater_depth": {
+        "name": "Flurabstand"
+      }
+    }
+  }
+}

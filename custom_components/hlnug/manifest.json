@@ -1,0 +1,9 @@
+{
+  "domain": "hlnug",
+  "name": "HLNUG Messdatenportal",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://www.hlnug.de/messwerte/datenportal",
+  "iot_class": "cloud_polling",
+  "version": "1.0.0"
+}
