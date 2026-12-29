@@ -11,6 +11,7 @@ from .const import (
     API_BASE_URL,
     CONF_STATION_ID,
     DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
 )
 
 _LOGGER = logging.getLogger(__name__)
